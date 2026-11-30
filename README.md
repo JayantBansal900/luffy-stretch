@@ -5,8 +5,8 @@ A real-time computer-vision toy inspired by rubber-band stretching: **pinch your
 
 Nothing is drawn on top of your face: the picture itself is warped, so the stretched skin is always your real skin. It runs entirely on your laptop's CPU using **Google MediaPipe** face and hand landmark models and **OpenCV**.
 
-![Python](https://img.shields.io/badge/Python-3.11%20|%203.12-3776AB?logo=python&logoColor=white)
-![OpenCV](https://img.shields.io/badge/OpenCV-4%20|%205-5C3EE8?logo=opencv&logoColor=white)
+![Python](https://img.shields.io/badge/Python-3.12-3776AB?logo=python&logoColor=white)
+![OpenCV](https://img.shields.io/badge/OpenCV-5-5C3EE8?logo=opencv&logoColor=white)
 ![MediaPipe](https://img.shields.io/badge/MediaPipe-Tasks_API-0097A7?logo=google&logoColor=white)
 ![License](https://img.shields.io/badge/License-MIT-green)
 
@@ -79,7 +79,7 @@ flowchart LR
 
 ## Run it locally
 
-**Prerequisites:** Python 3.11 or 3.12 and a webcam. Developed and tested on Windows 11 with Python 3.12, MediaPipe 1.2 and OpenCV 5.1; the CI runs on Linux.
+**Prerequisites:** Python 3.12 and a webcam. Developed and tested on Windows 11 with MediaPipe 1.2 and OpenCV 5.1; the tests and a model smoke test also run on Linux in GitHub Actions.
 
 ```bash
 git clone https://github.com/JayantBansal900/luffy-stretch.git
@@ -163,16 +163,6 @@ python -m pytest
 ```
 
 The suite needs no webcam. It covers the pinch ratio, the state machine and snap-back spring, the warp (identity, grabbed point lands where expected, never folds, only the pulled area changes), landmark smoothing, the threaded camera, recording, live tuning and the HUD / extras. GitHub Actions runs it on every push together with a smoke test that loads the real models.
-
-## Roadmap
-
-- [x] Warp the actual face pixels instead of drawing an overlay
-- [x] Snap-back animation when the pinch is released
-- [x] Two-hand support
-- [x] Record clips straight to MP4
-- [x] Live tuning sliders, full screen, sound and comic effect
-- [ ] Export recordings as GIF
-- [ ] Web version with MediaPipe JS
 
 ## Author
 
