@@ -10,8 +10,6 @@ Nothing is drawn on top of your face: the picture itself is warped, so the stret
 ![MediaPipe](https://img.shields.io/badge/MediaPipe-Tasks_API-0097A7?logo=google&logoColor=white)
 ![License](https://img.shields.io/badge/License-MIT-green)
 
-> 📸 _Demo GIF coming soon: add `docs/demo.gif` here._
-
 ---
 
 ## Features
@@ -173,7 +171,6 @@ The suite needs no webcam. It covers the pinch ratio, the state machine and snap
 - [x] Two-hand support
 - [x] Record clips straight to MP4
 - [x] Live tuning sliders, full screen, sound and comic effect
-- [ ] Demo GIF in this README
 - [ ] Export recordings as GIF
 - [ ] Web version with MediaPipe JS
 
