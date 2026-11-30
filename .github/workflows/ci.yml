@@ -22,29 +22,28 @@ jobs:
         with:
           python-version: "3.12"
           cache: pip
+          cache-dependency-path: requirements*.txt
       - name: Install system libraries for OpenCV and MediaPipe
         run: sudo apt-get update && sudo apt-get install -y --no-install-recommends libgl1 libglib2.0-0 libegl1 libgles2
-      - run: pip install -r requirements.txt
+      - run: pip install -r requirements-dev.txt
       - name: Compile all Python sources
-        run: python -m compileall -q main.py config.py detectors effects
-      - name: Smoke test (load models, run detection, draw effect)
+        run: python -m compileall -q main.py config.py core detectors effects utils tests
+      - name: Unit tests
+        run: python -m pytest -q
+      - name: Smoke test (load models, run detection, stretch a frame)
         run: |
           python - <<'PY'
-          import numpy as np, cv2, mediapipe as mp
-          from mediapipe.tasks import python
-          from mediapipe.tasks.python import vision
-          from effects.bezier import draw_bezier_curve
-          from effects.face_warp import get_stretch_offset
+          import numpy as np
+          import config
+          from detectors.tracker import Tracker
+          from effects.skin_pull import apply_skin_pull
 
-          face = vision.FaceLandmarker.create_from_options(vision.FaceLandmarkerOptions(
-              base_options=python.BaseOptions(model_asset_path="models/face_landmarker.task"), num_faces=1))
-          hand = vision.HandLandmarker.create_from_options(vision.HandLandmarkerOptions(
-              base_options=python.BaseOptions(model_asset_path="models/hand_landmarker.task"), num_hands=1))
-          frame = np.zeros((480, 640, 3), np.uint8)
-          image = mp.Image(image_format=mp.ImageFormat.SRGB, data=cv2.cvtColor(frame, cv2.COLOR_BGR2RGB))
-          face.detect(image); hand.detect(image)
-          draw_bezier_curve(frame, 100, 100, 400, 300)
-          assert frame.any(), "rubber band was not drawn"
-          assert get_stretch_offset(0, 0, 100, 50) == (35, 17)
+          with Tracker(config.FACE_MODEL_PATH, config.HAND_MODEL_PATH, 1) as tracker:
+              face, hands = tracker.detect(np.zeros((480, 640, 3), np.uint8), 1)
+          assert face is None and hands == [], "a black frame must not contain a face or a hand"
+
+          frame = np.random.default_rng(0).integers(0, 255, (480, 640, 3), dtype=np.uint8)
+          stretched = apply_skin_pull(frame, (320, 240), (120, 0), 200.0)
+          assert stretched.shape == frame.shape and not np.array_equal(stretched, frame)
           print("Smoke test passed")
           PY

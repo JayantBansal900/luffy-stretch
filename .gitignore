@@ -1,4 +1,18 @@
+# Environments
 venv/
+.venv/
+
+# Python
 __pycache__/
 *.pyc
-models/*.task
+.pytest_cache/
+
+# Local output and personal tuning (screenshots / videos show your face)
+captures/
+settings.json
+
+# Editors and OS
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
